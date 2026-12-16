@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Firuz Farhodov</title>
+<meta name="claude:search" content="A one-page engineering portfolio for an electrical and computer engineering student. It opens with an about section, then a chip floorplan whose blocks link to projects with plots, results and code, and a skills list. Black page with blue, pink and gold chip blocks. Also called a personal website, project portfolio or online resume.">
+<meta name="description" content="Projects and skills of Firuz Farhodov, Electrical and Computer Engineering student at USC.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Chakra+Petch:wght@500;600&display=swap">
+<!--
+  HOW TO EDIT
+  1. Search this file for EDIT to find the text to change.
+  2. Links, projects and skills live in the lists near the bottom of the file.
+  3. Put project photos and resume.pdf in the same folder as this file.
+-->
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--soft:#b9bcc2;--line:#2e3136;--panel:#101215;--gold:#e9c46a;--acc:#e9c46a;--link:var(--acc)}
+#vlsi,.v{--acc:#4cc3ff}#embedded,.e{--acc:#ff86a0}#skills,.k{--acc:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch","Trebuchet MS",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(42px,7vw,76px)}h3{font-size:clamp(28px,3.4vw,38px)}
+p{margin:0;max-width:64ch}a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-block:18px clamp(36px,5vw,64px)}
+nav{display:flex;flex-wrap:wrap;gap:0 26px}nav a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}nav .logo{margin-right:auto;font:600 22px "Chakra Petch","Trebuchet MS",sans-serif;color:var(--gold)}
+.me{margin-top:clamp(20px,4vw,48px)}
+h1{font-size:clamp(32px,4.6vw,54px);color:var(--gold);line-height:1.12;max-width:20em}.me p{font-size:18px;line-height:1.7;max-width:74ch;margin-top:24px}.me p+p{margin-top:16px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.links a{min-height:44px;display:flex;align-items:center;padding:0 18px;border:2px solid var(--gold);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.links a:first-child,.links a:hover{background:var(--gold);color:#000}
+@media(max-width:680px){nav{gap:0 16px;font-size:16px}}
+</style>
+<header class="band hero" id="top"><div class="in">
+  <nav aria-label="Main"><a class="logo" href="#top">Firuz Farhodov</a><a href="#chip">Projects</a><a href="#skills">Skills</a></nav>
+  <div class="me">
+    <div>
+      <h1>Electrical and Computer Engineering student at the University of Southern California</h1>
+      <!-- EDIT: about me -->
+      <p>Hi, I’m Firuz. I’m from New Jersey, and I’m interested in chip design and embedded systems. I enjoy understanding how devices work at a fundamental level and exploring what I can build with them.</p>
+      <p>My past projects include designing an asynchronous FIFO in SystemVerilog and verifying it with UVM, as well as building a wearable that counts workout reps and monitors heart rate for my EE250 final project.</p>
+      <p>Outside of school, I enjoy working out, playing video games, and reading. Right now, I’m reading <cite>The Technological System</cite> by Jacques Ellul and <cite>The Ascent of Money</cite> by Niall Ferguson.</p>
+      <div class="links" id="links"></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+#chip{padding-top:0}
+/* gold connection pads around the edge of the chip */
+.die{--pad:repeating-linear-gradient(90deg,var(--gold) 0 16px,#0000 16px 40px);--padv:repeating-linear-gradient(var(--gold) 0 16px,#0000 16px 40px);position:relative;margin-top:28px;padding:38px;background:var(--pad) 40px 0/calc(100% - 80px) 16px no-repeat,var(--pad) 40px 100%/calc(100% - 80px) 16px no-repeat,var(--padv) 0 40px/16px calc(100% - 80px) no-repeat,var(--padv) 100% 40px/16px calc(100% - 80px) no-repeat}
+.plan{display:grid;grid-template-columns:5fr 3fr 3fr;grid-template-rows:250px 112px 112px;gap:10px;border:2px solid var(--gold);padding:12px}
+.plan a{position:relative;overflow:hidden;border:2px solid var(--acc);color:#fff;text-decoration:none;padding:12px;display:flex;align-items:flex-start}
+.plan a::before{content:"";position:absolute;inset:5px;background:var(--acc);opacity:.36;transition:opacity .2s;-webkit-mask:var(--cells);mask:var(--cells)}
+.plan a:hover::before,.plan a:focus-visible::before{opacity:.75}
+.plan span{position:relative;background:#000;padding:8px 12px 10px;font:600 clamp(17px,2.3vw,25px)/1.1 "Chakra Petch","Trebuchet MS",sans-serif}
+.plan small{display:block;font:400 15px/1.35 "Instrument Sans",system-ui,sans-serif;color:var(--acc);margin-top:5px}
+.plan .big span{font-size:clamp(28px,3.4vw,40px)}.plan .tall{grid-row:span 2}
+@media(max-width:760px){.die{padding:26px}.plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none;grid-auto-rows:minmax(118px,auto);gap:8px;padding:8px}.plan .big{grid-column:1/-1;min-height:150px}.plan .tall{grid-row:auto}.plan a{padding:5px}.plan span{font-size:17px;padding:5px 6px 7px}.plan small{font-size:13px}.plan .big span{font-size:27px}}
+@media(max-width:420px){.die{padding:22px}.plan{padding:6px;gap:6px}.plan a{padding:3px}.plan span{font-size:16px;padding:5px}}
+</style>
+<section class="band" id="chip"><div class="in">
+  <h2>What I've built</h2>
+  <p class="note">Pick a block to read about it. Blue is chip design, pink is embedded.</p>
+  <div class="die" style="--cells:url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27420%27%20height=%2790%27%3E%3Cpath%20d=%27M0%202h6v5h-6zM9%202h11v5h-11zM23%202h3v5h-3zM29%202h29v5h-29zM61%202h15v5h-15zM79%202h15v5h-15zM97%202h6v5h-6zM106%202h3v5h-3zM112%202h3v5h-3zM118%202h3v5h-3zM124%202h15v5h-15zM142%202h21v5h-21zM166%202h11v5h-11zM180%202h3v5h-3zM186%202h6v5h-6zM195%202h21v5h-21zM219%202h21v5h-21zM243%202h11v5h-11zM257%202h11v5h-11zM271%202h6v5h-6zM280%202h3v5h-3zM286%202h11v5h-11zM300%202h6v5h-6zM309%202h3v5h-3zM315%202h29v5h-29zM347%202h11v5h-11zM361%202h11v5h-11zM375%202h6v5h-6zM384%202h6v5h-6zM393%202h11v5h-11zM407%202h10v5h-10zM0%2011h29v5h-29zM32%2011h29v5h-29zM64%2011h11v5h-11zM78%2011h3v5h-3zM84%2011h21v5h-21zM108%2011h11v5h-11zM122%2011h29v5h-29zM154%2011h15v5h-15zM172%2011h21v5h-21zM196%2011h6v5h-6zM205%2011h6v5h-6zM214%2011h6v5h-6zM223%2011h15v5h-15zM241%2011h11v5h-11zM255%2011h3v5h-3zM261%2011h21v5h-21zM285%2011h11v5h-11zM299%2011h3v5h-3zM305%2011h11v5h-11zM319%2011h21v5h-21zM343%2011h29v5h-29zM375%2011h11v5h-11zM389%2011h21v5h-21zM413%2011h4v5h-4zM0%2020h15v5h-15zM18%2020h15v5h-15zM36%2020h21v5h-21zM60%2020h11v5h-11zM74%2020h15v5h-15zM92%2020h15v5h-15zM110%2020h6v5h-6zM119%2020h6v5h-6zM128%2020h11v5h-11zM142%2020h11v5h-11zM156%2020h3v5h-3zM162%2020h3v5h-3zM168%2020h3v5h-3zM174%2020h15v5h-15zM192%2020h29v5h-29zM224%2020h11v5h-11zM238%2020h21v5h-21zM262%2020h21v5h-21zM286%2020h29v5h-29zM318%2020h15v5h-15zM336%2020h29v5h-29zM368%2020h11v5h-11zM382%2020h6v5h-6zM391%2020h26v5h-26zM0%2029h6v5h-6zM9%2029h3v5h-3zM15%2029h15v5h-15zM33%2029h6v5h-6zM42%2029h29v5h-29zM74%2029h29v5h-29zM106%2029h15v5h-15zM124%2029h11v5h-11zM138%2029h6v5h-6zM147%2029h11v5h-11zM161%2029h15v5h-15zM179%2029h29v5h-29zM211%2029h21v5h-21zM235%2029h11v5h-11zM249%2029h29v5h-29zM281%2029h21v5h-21zM305%2029h6v5h-6zM314%2029h11v5h-11zM328%2029h3v5h-3zM334%2029h3v5h-3zM340%2029h29v5h-29zM372%2029h6v5h-6zM381%2029h11v5h-11zM395%2029h21v5h-21zM419%2029h1v5h-1zM0%2038h6v5h-6zM9%2038h3v5h-3zM15%2038h11v5h-11zM29%2038h6v5h-6zM38%2038h11v5h-11zM52%2038h15v5h-15zM70%2038h3v5h-3zM76%2038h3v5h-3zM82%2038h11v5h-11zM96%2038h29v5h-29zM128%2038h3v5h-3zM134%2038h11v5h-11zM148%2038h29v5h-29zM180%2038h29v5h-29zM212%2038h11v5h-11zM226%2038h3v5h-3zM232%2038h11v5h-11zM246%2038h11v5h-11zM260%2038h11v5h-11zM274%2038h6v5h-6zM283%2038h29v5h-29zM315%2038h15v5h-15zM333%2038h21v5h-21zM357%2038h29v5h-29zM389%2038h3v5h-3zM395%2038h11v5h-11zM409%2038h8v5h-8zM0%2047h6v5h-6zM9%2047h15v5h-15zM27%2047h11v5h-11zM41%2047h6v5h-6zM50%2047h11v5h-11zM64%2047h15v5h-15zM82%2047h21v5h-21zM106%2047h6v5h-6zM115%2047h11v5h-11zM129%2047h21v5h-21zM153%2047h3v5h-3zM159%2047h11v5h-11zM173%2047h3v5h-3zM179%2047h15v5h-15zM197%2047h6v5h-6zM206%2047h11v5h-11zM220%2047h11v5h-11zM234%2047h11v5h-11zM248%2047h21v5h-21zM272%2047h3v5h-3zM278%2047h15v5h-15zM296%2047h6v5h-6zM305%2047h15v5h-15zM323%2047h6v5h-6zM332%2047h3v5h-3zM338%2047h3v5h-3zM344%2047h3v5h-3zM350%2047h3v5h-3zM356%2047h29v5h-29zM388%2047h6v5h-6zM397%2047h20v5h-20zM0%2056h29v5h-29zM32%2056h6v5h-6zM41%2056h21v5h-21zM65%2056h3v5h-3zM71%2056h21v5h-21zM95%2056h15v5h-15zM113%2056h21v5h-21zM137%2056h6v5h-6zM146%2056h11v5h-11zM160%2056h3v5h-3zM166%2056h3v5h-3zM172%2056h21v5h-21zM196%2056h11v5h-11zM210%2056h15v5h-15zM228%2056h29v5h-29zM260%2056h6v5h-6zM269%2056h15v5h-15zM287%2056h6v5h-6zM296%2056h6v5h-6zM305%2056h15v5h-15zM323%2056h15v5h-15zM341%2056h15v5h-15zM359%2056h3v5h-3zM365%2056h6v5h-6zM374%2056h15v5h-15zM392%2056h15v5h-15zM410%2056h6v5h-6zM419%2056h1v5h-1zM0%2065h15v5h-15zM18%2065h6v5h-6zM27%2065h15v5h-15zM45%2065h6v5h-6zM54%2065h3v5h-3zM60%2065h3v5h-3zM66%2065h11v5h-11zM80%2065h11v5h-11zM94%2065h6v5h-6zM103%2065h21v5h-21zM127%2065h6v5h-6zM136%2065h6v5h-6zM145%2065h15v5h-15zM163%2065h11v5h-11zM177%2065h6v5h-6zM186%2065h11v5h-11zM200%2065h3v5h-3zM206%2065h11v5h-11zM220%2065h21v5h-21zM244%2065h3v5h-3zM250%2065h21v5h-21zM274%2065h15v5h-15zM292%2065h29v5h-29zM324%2065h29v5h-29zM356%2065h29v5h-29zM388%2065h29v5h-29zM0%2074h3v5h-3zM6%2074h15v5h-15zM24%2074h15v5h-15zM42%2074h3v5h-3zM48%2074h15v5h-15zM66%2074h6v5h-6zM75%2074h21v5h-21zM99%2074h6v5h-6zM108%2074h11v5h-11zM122%2074h11v5h-11zM136%2074h29v5h-29zM168%2074h15v5h-15zM186%2074h29v5h-29zM218%2074h11v5h-11zM232%2074h15v5h-15zM250%2074h21v5h-21zM274%2074h6v5h-6zM283%2074h29v5h-29zM315%2074h29v5h-29zM347%2074h11v5h-11zM361%2074h11v5h-11zM375%2074h15v5h-15zM393%2074h15v5h-15zM411%2074h3v5h-3zM417%2074h1v5h-1zM0%2083h29v5h-29zM32%2083h29v5h-29zM64%2083h6v5h-6zM73%2083h3v5h-3zM79%2083h15v5h-15zM97%2083h21v5h-21zM121%2083h6v5h-6zM130%2083h11v5h-11zM144%2083h29v5h-29zM176%2083h3v5h-3zM182%2083h6v5h-6zM191%2083h29v5h-29zM223%2083h29v5h-29zM255%2083h15v5h-15zM273%2083h21v5h-21zM297%2083h15v5h-15zM315%2083h29v5h-29zM347%2083h15v5h-15zM365%2083h15v5h-15zM383%2083h6v5h-6zM392%2083h3v5h-3zM398%2083h6v5h-6zM407%2083h6v5h-6zM416%2083h1v5h-1z%27/%3E%3C/svg%3E&quot;)"><div class="plan">
+    <a class="v big" href="#p0"><span>Async FIFO<small>Verified in UVM and SystemVerilog</small></span></a>
+    <a class="v" href="#p1"><span>APB module<small>Bus interface</small></span></a>
+    <a class="k" href="#skills"><span>Skills<small>VLSI and embedded</small></span></a>
+    <a class="e big tall" href="#p2"><span>Workout tracker<small>ESP32, Python and MQTT</small></span></a>
+    <a class="e tall" href="#p3"><span>Speedometer<small>ATmega328P</small></span></a>
+    <a class="e tall" href="#p4"><span>Guitar filter<small>1st place PCB</small></span></a>
+  </div></div>
+</div></section>
+
+
+<style>
+article,.minis>div{scroll-margin-top:24px}#vlsi,#embedded{border-top:2px solid var(--acc)}#skills{border-top:2px solid var(--acc)}
+.note{color:var(--soft);margin-top:12px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(24px,4vw,56px);padding-block:clamp(34px,4vw,52px);border-bottom:1px solid var(--line);align-items:start}
+article:last-child{border:0;padding-bottom:0}
+figure{margin:0}figure .go{margin-top:14px}
+.go{display:flex;flex-wrap:wrap;gap:10px}.go a{flex:1 1 200px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 16px;border:2px solid var(--acc);color:var(--ink);text-decoration:none;font-weight:600}.go a:hover{background:var(--acc);color:#000}
+figure svg,figure img{display:block;width:100%;height:auto;background:#0b0c0e;border:1px solid var(--acc)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+article p{margin-top:12px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(24px,4vw,56px)}.minis:empty{display:none}
+.minis h3{font-size:24px}.minis .result{font-size:18px}.minis p{margin-top:10px}#list-vlsi article:last-of-type{border:0;padding-bottom:0}#list-embedded article:last-of-type{border-bottom:1px solid var(--line);padding-bottom:clamp(34px,4vw,52px);margin-bottom:clamp(34px,4vw,52px)}
+.result{font:600 21px/1.3 "Chakra Petch","Trebuchet MS",sans-serif;background:var(--acc);color:#000;padding:10px 14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{font-size:15px;border:1px solid #4a4f57;background:var(--panel);padding:3px 10px}
+.sample{font:600 14px "Instrument Sans",sans-serif;color:var(--acc);margin:0 0 8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--acc);margin-top:8px}summary::before{content:"+";width:20px}details[open] summary::before{content:"−"}
+details p{margin-top:0}
+@media(max-width:680px){article{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="vlsi"><div class="in">
+  <h2>VLSI Projects</h2>
+  <p class="note">Digital design and verification</p>
+  <div id="list-vlsi"></div>
+</div></section>
+<section class="band" id="embedded"><div class="in">
+  <h2>Embedded Projects</h2>
+  <p class="note">Firmware, sensors and circuit boards</p>
+  <div id="list-embedded"></div>
+</div></section>
+
+<style>
+#skills{background:#000}
+#skillList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px clamp(24px,5vw,64px);margin-top:32px}
+dl div{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:baseline}
+#skillList h3{padding-bottom:14px;border-bottom:3px solid var(--acc)}dl{margin-top:0}dl div:first-child{border:0}
+dt{font:600 22px/1.2 "Chakra Petch","Trebuchet MS",sans-serif}dd{margin:0}
+</style>
+<section class="band" id="skills"><div class="in">
+  <h2>Skills and where I used them</h2>
+  <div id="skillList"></div>
+</div></section>
+
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 56px}</style>
+</main>
+
+
+<script>
+{
+/* ---------- EDIT: your links. Anything left as "" stays hidden. ---------- */
+const links = {
+  Resume:   "",   // "resume.pdf"
+  GitHub:   "https://github.com/FiruzFarhodov",   // "https://github.com/yourname"
+  LinkedIn: "https://www.linkedin.com/in/firuz-farhodov",   // "https://www.linkedin.com/in/yourname"
+  Email:    "farhodov@usc.edu"    // "you@example.com"
+};
+
+/* ---------- EDIT: your projects, best first. Copy a { ... } block to add one. ----------
+   group:  "vlsi" or "embedded", the section it shows under
+   small:  true shows a short entry without a picture
+   part:   short name used in the skills list
+   image:  a photo file such as "board.jpg"; while it is "", a sample plot shows
+   sample: delete this line once the project is really yours                           */
+const projects = [
+  { group: "vlsi", part: "Async FIFO",
+    title: "Asynchronous dual-clock FIFO, verified in UVM and SystemVerilog",
+    image: "", plot: "fifo", caption: "From my UVM simulation: after the first write, the empty flag drops only once the write pointer has crossed into the read clock domain. 30 to 80 ns shown.",
+    what: "A 16-entry buffer that passes data safely between two parts of a chip running on unrelated clocks, using Gray-coded pointers and two-stage synchronizers.",
+    role: "I planned the clock-crossing architecture and wrote the controller with guidance from a senior verification engineer. I then verified the same design two ways: in UVM, and in a class-based SystemVerilog testbench I built without the UVM library, with assertions on the full and empty rules.",
+    result: "In the recorded random UVM test, all 14 reads returned the right data in order",
+    skills: ["SystemVerilog", "UVM", "Clock domain crossing", "Assertions (SVA)"],
+    broke: "",
+    code: [["UVM code on GitHub", "https://github.com/FiruzFarhodov/async-fifo-uvm-project"], ["SystemVerilog code on GitHub", "https://github.com/FiruzFarhodov/async-fifo-sv-project"]] },
+  { group: "vlsi", part: "APB module",
+    title: "APB slave module and UVM verification",
+    image: "", plot: "apb", caption: "From my simulation: a read transfer, with the module adding one wait state before it signals ready. 20 to 70 ns shown.",
+    what: "A module for the AMBA APB bus with a 256-word register file, built around a three-state controller.",
+    role: "I wrote the test plan, designed the module in SystemVerilog, and built a UVM environment whose scoreboard checks every read against a reference memory.",
+    result: "Four directed tests cover writes, reads and write-then-read-back",
+    skills: ["SystemVerilog", "UVM", "AMBA APB"],
+    broke: "",
+    code: [["Code on GitHub", "https://github.com/FiruzFarhodov/apb-uvm-project"]] },
+  { group: "embedded", part: "Workout tracker",
+    title: "Set, a wrist-worn workout tracker",
+    image: "", plot: "tracker", caption: "How data moves from the wrist sensors to the live dashboard and back to the wrist display.",
+    what: "A wearable that counts reps, sets and rest time, and estimates heart rate. An ESP32-S3 reads motion and pulse sensors about 50 times a second and streams to a laptop, where Python processes the signals and updates a browser dashboard and the wrist display.",
+    role: "I 3D printed the case that holds the electronics on the wrist. Final project for EE250, built in a team of two.",
+    result: "125-second live test with no gaps in the pulse data",
+    skills: ["ESP32 and ESP-IDF", "Python", "MQTT", "Signal processing", "I2C sensors", "3D printing"],
+    broke: "Our heart rate monitor kept giving us trouble. Moving your body makes the band shift on your wrist, so sometimes the reading wouldn't show up at all. Instead of relying on single readings, we averaged the heart rate over a 10-second window and only counted the readings that passed our signal checks.",
+    link: "https://www.youtube.com/watch?v=zSnVh2441Kg", linkText: "Watch the project video" },
+  { group: "embedded", part: "Speedometer", small: true,
+    title: "Ultrasonic speedometer",
+    what: "Measures how fast an object is moving, in steps of 0.1 cm/s, with an ATmega328P and an ultrasonic rangefinder. One 16-bit timer handles both the echo pulses and a stopwatch, and all the math is fixed-point.",
+    skills: ["Embedded C", "Timers and interrupts", "Serial (USART)"] },
+  { group: "embedded", part: "Guitar filter", small: true,
+    title: "Electric guitar with a notch filter",
+    what: "A handmade guitar with an active filter that cuts the 196 Hz fundamental of the open G string. I simulated it in LTspice, laid out the board in KiCad, and soldered and debugged it on the bench.",
+    result: "1st place, EE202 PCB design challenge: shortest trace routing at 98.424 mm",
+    skills: ["Analog design in LTspice", "PCB design"] }
+];
+
+/* ---------- EDIT: your skills, each with the "part" names of the projects that used it ---------- */
+const skills = {
+  "VLSI": [
+    ["SystemVerilog", "Async FIFO", "APB module"],
+    ["UVM", "Async FIFO", "APB module"],
+    ["Clock domain crossing", "Async FIFO"],
+    ["Assertions (SVA)", "Async FIFO"],
+    ["AMBA APB", "APB module"]
+  ],
+  "Embedded": [
+    ["Embedded C", "Speedometer"],
+    ["ESP32 and ESP-IDF", "Workout tracker"],
+    ["Python", "Workout tracker"],
+    ["I2C and serial", "Workout tracker", "Speedometer"],
+    ["PCB design", "Guitar filter"]
+  ]
+};
+
+/* ---------- You should not need to change anything below this line. ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const btns = Object.entries(links).filter(([, v]) => v).map(([k, v]) => k === "Email" ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : `<a href="${esc(v)}">${k}</a>`).join("");
+$("links").innerHTML = btns;
+
+const pts = f => Array.from({length: 241}, (_, i) => `${40 + i * 2.17},${f(i / 240).toFixed(1)}`).join(" ");
+const line = (p, c) => `<polyline points="${p}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>`;
+const label = (x, y, t, c = "#f6eceb") => `<text x="${x}" y="${y}" fill="${c}" font-size="17" font-family="Instrument Sans,sans-serif">${t}</text>`;
+const grid = `<path d="M40 60H560M40 120H560M40 180H560M40 240H560M40 300H560M144 30V320M248 30V320M352 30V320M456 30V320" stroke="#333" fill="none"/>`;
+/* digital waveform: t lists the x positions where the signal flips, starting low */
+const every = (a, step, end) => Array.from({length: Math.ceil((end - a) / step)}, (_, i) => a + i * step);
+const wave = (y, name, t, c = "#fff") => { let hi = false, d = `120,${y + 36} `;
+  t.forEach(x => { d += `${x},${hi ? y : y + 36} `; hi = !hi; d += `${x},${hi ? y : y + 36} `; });
+  return label(30, y + 24, name) + line(d + `560,${hi ? y : y + 36}`, c); };
+const plots = {
+  /* signal change times in ns, taken from the dump.vcd files in the two GitHub repos */
+  fifo: () => { const x = a => a.map(t => 120 + (t - 30) * 8.8);
+    return wave(54, "wclk", x(every(35, 5, 80)), "#f3c552") + wave(124, "winc", x([36, 46, 56, 66, 76])) + wave(194, "rclk", x(every(30, 2, 80)), "#ff8b80") + wave(264, "rempty", x([30, 54, 70, 74])); },
+  apb: () => { const x = a => a.map(t => 120 + (t - 20) * 8.8);
+    return wave(54, "clk", x(every(25, 5, 70)), "#f3c552") + wave(124, "psel", x([35, 65])) + wave(194, "penable", x([45, 65])) + wave(264, "pready", x([55, 65])); },
+  tracker: () => {
+    const box = (x, y, w, t, u, c = "#f6eceb") => `<rect x="${x}" y="${y}" width="${w}" height="62" rx="6" fill="#16191d" stroke="${c}" stroke-width="2"/><g text-anchor="middle" font-family="Instrument Sans,sans-serif"><text x="${x + w / 2}" y="${y + 27}" fill="#fff" font-size="17" font-weight="600">${t}</text><text x="${x + w / 2}" y="${y + 47}" fill="#d9cfd0" font-size="14">${u}</text></g>`;
+    const arrow = d => `<path d="${d}" fill="none" stroke="#f3c552" stroke-width="3" marker-end="url(#tip)"/>`;
+    return `<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L8 4L0 8z" fill="#f3c552"/></marker></defs><path d="M310 24V92M310 178V326" stroke="#5b626b" stroke-width="2" stroke-dasharray="5 6"/>`
+      + label(16, 38, "On the wrist") + label(328, 38, "On the laptop") + label(292, 112, "USB", "#f3c552")
+      + arrow("M126 101L160 127") + arrow("M126 187L160 157") + arrow("M276 130H336") + arrow("M338 152H278") + arrow("M452 140H482") + arrow("M218 172V242") + arrow("M395 172V242")
+      + box(16, 70, 110, "Motion", "MPU6050") + box(16, 156, 110, "Pulse", "MAX30102") + box(162, 110, 114, "ESP32-S3", "50 Hz sampling", "#f3c552") + box(162, 244, 114, "Display", "Wrist OLED")
+      + box(338, 110, 114, "Python", "MQTT broker", "#f3c552") + box(338, 244, 114, "Recordings", "Saved sessions") + box(484, 110, 102, "Dashboard", "In a browser");
+  },
+  notch: () => grid + line(pts(t => { const f = 98 * 4 ** t / 196, x = (f - 1 / f) * 4; return 78 + Math.min(212, -20 * Math.log10(Math.abs(x) / Math.hypot(1, x) + 1e-4) * 6); }), "#f3c552")
+    + label(52, 50, "Output level") + label(40, 338, "98 Hz") + label(276, 338, "196 Hz") + label(508, 338, "392 Hz"),
+};
+
+["vlsi", "embedded"].forEach(g => $("list-" + g).innerHTML = projects.map((p, i) => p.group !== g || p.small ? "" : `<article id="p${i}">
+  <figure>${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.caption)}">`
+    : `<svg viewBox="0 0 600 350" role="img" aria-label="${esc(p.caption)}">${(plots[p.plot] || plots.notch)()}</svg>`}
+    <figcaption>${esc(p.caption)}</figcaption>
+    <div class="go">${(p.code || []).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join("")}${p.link ? `<a href="${esc(p.link)}">${esc(p.linkText || "See the code")}</a>` : ""}</div></figure>
+  <div>${p.sample ? `<p class="sample">Sample project, replace with your own</p>` : ""}
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.what)} ${esc(p.role)}</p>
+    <p class="result">${esc(p.result)}</p>
+    <p class="tags">${p.skills.map(k => `<span>${esc(k)}</span>`).join("")}</p>
+    ${p.broke ? `<details><summary>What broke and how ${p.part === "Workout tracker" ? "we" : "I"} fixed it</summary><p>${esc(p.broke)}</p></details>` : ""}
+  </div></article>`).join("")
+  + `<div class="minis">${projects.map((p, i) => p.group !== g || !p.small ? "" : `<div id="p${i}"><h3>${esc(p.title)}</h3><p>${esc(p.what)}</p>${p.result ? `<p class="result">${esc(p.result)}</p>` : ""}<p class="tags">${p.skills.map(k => `<span>${esc(k)}</span>`).join("")}</p></div>`).join("")}</div>`);
+
+$("skillList").innerHTML = Object.entries(skills).map(([g, list]) => `<div><h3>${esc(g)}</h3><dl>${list.map(([s, ...parts]) =>
+  `<div><dt>${esc(s)}</dt><dd>${parts.map(n => `<a href="#p${projects.findIndex(p => p.part === n)}">${esc(n)}</a>`).join(", ")}</dd></div>`).join("")}</dl></div>`).join("");
+}
+</script>
+</body>
+</html>
